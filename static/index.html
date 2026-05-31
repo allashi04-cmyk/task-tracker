@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Трекер задач</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Трекер задач с тайм-трекингом</h1>
+      <p>Создавайте задачи, меняйте статусы и фиксируйте затраченное время</p>
+    </header>
+
+    <section class="card create-section">
+      <h2>Новая задача</h2>
+      <form id="task-form" class="inline-form">
+        <input type="text" id="task-title" placeholder="Название задачи" required autocomplete="off">
+        <select id="task-project" required>
+          <option value="">Выберите проект</option>
+          <option value="1">Проект Alpha</option>
+          <option value="2">Проект Beta</option>
+        </select>
+        <button type="submit">Создать</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Список задач</h2>
+      <div id="tasks-list" class="tasks-grid">
+        <p class="loading">Загрузка задач...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальное окно для логирования времени -->
+  <div id="log-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Записать время</h3>
+      <form id="log-form">
+        <input type="hidden" id="log-task-id">
+        <label>Минуты: <input type="number" id="log-minutes" min="1" required></label>
+        <label>Комментарий: <textarea id="log-comment" placeholder="Что было сделано?"></textarea></label>
+        <div class="modal-actions">
+          <button type="submit">Сохранить</button>
+          <button type="button" id="close-modal">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Уведомления -->
+  <div id="toast-container"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

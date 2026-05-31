@@ -1,0 +1,26 @@
+:root { --bg: #f8fafc; --card: #ffffff; --primary: #3b82f6; --danger: #ef4444; --success: #22c55e; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 2rem; }
+.container { max-width: 800px; margin: 0 auto; }
+.card { background: var(--card); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+.inline-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.inline-form input, .inline-form select { flex: 1; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; }
+.inline-form button { background: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
+.tasks-grid { display: grid; gap: 1rem; }
+.task-card { border: 1px solid #e2e8f0; padding: 1rem; border-radius: 8px; position: relative; }
+.status-new { border-left: 4px solid #94a3b8; }
+.status-in_progress { border-left: 4px solid #f59e0b; }
+.status-completed { border-left: 4px solid var(--success); }
+.status-postponed { border-left: 4px solid #6366f1; }
+.status-badge { background: #e2e8f0; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.85rem; }
+.actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; align-items: center; }
+.log-btn { background: var(--success); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; }
+.log-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.modal.hidden { display: none; }
+.modal-content { background: white; padding: 1.5rem; border-radius: 12px; width: 90%; max-width: 400px; }
+.modal-content label { display: block; margin: 0.5rem 0; }
+.modal-content input, .modal-content textarea { width: 100%; padding: 0.5rem; margin-top: 0.25rem; box-sizing: border-box; }
+.modal-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.toast { position: fixed; bottom: 1rem; right: 1rem; padding: 0.75rem 1rem; background: var(--success); color: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: slideIn 0.3s ease; }
+.toast-error { background: var(--danger); }
+@keyframes slideIn { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
