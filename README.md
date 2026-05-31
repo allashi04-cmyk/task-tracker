@@ -22,4 +22,4 @@
 3. `pip install -r requirements.txt`
 4. `python seed.py` ← создаст тестовую БД `tasks.db`
 5. `uvicorn app.main:app --reload`
-6. Откройте `http://127.0.0.1:8000` в браузере
+6. Откройте `http://127.0.0.1:8000` [в браузере](/screenshots/task-tracker.png)
